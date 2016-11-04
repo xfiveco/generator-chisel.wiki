@@ -59,6 +59,29 @@ For now let's just follow the article here: http://brunodbo.be/blog/2013/04/26/s
 
 # Windows
 
+### 1. Install and setup Acrylic DNS Proxy
+
+Download and install [Acrylic DNS Proxy](http://mayakron.altervista.org/wikibase/show.php?id=AcrylicHome)
+
+Set it up at your system, eg. [Windows 10](http://mayakron.altervista.org/wikibase/show.php?id=AcrylicWindows10Configuration)
+
+Add `127.0.0.1 *.dev` to **AcrylicHosts.txt** file so it looks like:
+
+```
+127.0.0.1 localhost localhost.localdomain
+::1 localhost localhost.localdomain
+127.0.0.1 *.dev
+```
+
+### 2. Edit `httpd.conf`
+
+If you use [XAMP](https://www.apachefriends.org/) it would be located in `c:\xampp\apache\conf`. Uncomment the line (remove `#`): 
+
+```
+LoadModule vhost_alias_module modules/mod_vhost_alias.so
+``` 
+
+
 For now let's follow Lubos setup, which is described here: https://github.com/xfiveco/generator-chisel/issues/102#issue-187086267
 
 # You're all set up!
