@@ -80,7 +80,7 @@ LoadModule vhost_alias_module modules/mod_vhost_alias.so
 ``` 
 
 ### 3. Edit `httpd-vhosts.conf`
-If you use [XAMP](https://www.apachefriends.org/) it would be located in `c:\xampp\apache\conf\extra`. Add VirtualHost config:
+If you are using [XAMP](https://www.apachefriends.org/) it would be located in `c:\xampp\apache\conf\extra`. Add VirtualHost config:
 
 ```
 <Directory "C:/xampp/xampp/htdocs/">
@@ -96,7 +96,6 @@ If you use [XAMP](https://www.apachefriends.org/) it would be located in `c:\xam
     DocumentRoot c:/xampp/htdocs/
 </VirtualHost>
 
-# wildcard vhost
 <VirtualHost *:80>
     ServerAlias *.dev
     VirtualDocumentRoot c:/xampp/htdocs/%-1/%-2+/wp #notice wp at the end, that's because Chisel serves WP from a subfolder
@@ -104,12 +103,12 @@ If you use [XAMP](https://www.apachefriends.org/) it would be located in `c:\xam
 ```
 
 ### 4. Restart Apache
-Restart Apache from XAMPP control.
+Restart Apache from the XAMPP control.
 
 # You're all set up!
-Now when your projects inside `~/Projects` directory will directly map to `*.dev` host, so:
+Now your projects inside `~/Projects` directory (`c:\xampp\htdocs\dev` in Windows) will directly map to `*.dev` host, so:
 
-* `/User/developer/Projects/testproject` will be available under `http://testproject.dev`
-* `/User/developer/Projects/mywork` will be available under `http://mywor.dev`
+* `/User/developer/Projects/testproject` (`c:\xampp\htdocs\dev\testproject`) will be available under `http://testproject.dev`
+* `/User/developer/Projects/mywork` (`c:\xampp\htdocs\dev\mywork`) will be available under `http://mywor.dev`
 
 And so on. Chisel will set up BrowserSync proxy for you under `your-project-name.dev` address. It's advisable that you name your project (during `yo chisel` command) exactly the same as the directory you're in, so there's no need for you to configure anything.
