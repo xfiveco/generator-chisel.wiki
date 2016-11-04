@@ -1,6 +1,6 @@
 This guide is intended for users without experience with setting up Apache development server for PHP apps, like WordPress. 
 
-Throughout this guid I assume that your username is `developer` and you store your projects inside `~/Projects` directory.
+Throughout this guide I assume that your username is `developer` and you store your projects inside `~/Projects` directory.
 
 # macOS
 Based on awesome tutorial from [Chris Millinson](https://mallinson.ca/osx-web-development/). 
@@ -60,10 +60,9 @@ For now let's just follow the article here: http://brunodbo.be/blog/2013/04/26/s
 # Windows
 
 ### 1. Install and setup Acrylic DNS Proxy
+This is for `*.dev` domain wildcarding
 
-Download and install [Acrylic DNS Proxy](http://mayakron.altervista.org/wikibase/show.php?id=AcrylicHome)
-
-Set it up at your system, eg. [Windows 10](http://mayakron.altervista.org/wikibase/show.php?id=AcrylicWindows10Configuration)
+Download and install [Acrylic DNS Proxy](http://mayakron.altervista.org/wikibase/show.php?id=AcrylicHome), then set it up at your system, eg. [Windows 10](http://mayakron.altervista.org/wikibase/show.php?id=AcrylicWindows10Configuration)
 
 Add `127.0.0.1 *.dev` to **AcrylicHosts.txt** file so it looks like:
 
@@ -74,15 +73,38 @@ Add `127.0.0.1 *.dev` to **AcrylicHosts.txt** file so it looks like:
 ```
 
 ### 2. Edit `httpd.conf`
-
-If you use [XAMP](https://www.apachefriends.org/) it would be located in `c:\xampp\apache\conf`. Uncomment the line (remove `#`): 
+If you are using [XAMP](https://www.apachefriends.org/) it would be located in `c:\xampp\apache\conf`. Uncomment the line (remove `#`): 
 
 ```
 LoadModule vhost_alias_module modules/mod_vhost_alias.so
 ``` 
 
+### 3. Edit `httpd-vhosts.conf`
+If you use [XAMP](https://www.apachefriends.org/) it would be located in `c:\xampp\apache\conf\extra`. Add VirtualHost config:
 
-For now let's follow Lubos setup, which is described here: https://github.com/xfiveco/generator-chisel/issues/102#issue-187086267
+```
+<Directory "C:/xampp/xampp/htdocs/">
+     Options Indexes FollowSymLinks Includes ExecCGI
+     AllowOverride All
+     Order allow,deny
+     Allow from all 
+ </Directory>
+
+<VirtualHost *:80>
+    ServerName localhost
+    ServerAlias localhost
+    DocumentRoot c:/xampp/htdocs/
+</VirtualHost>
+
+# wildcard vhost
+<VirtualHost *:80>
+    ServerAlias *.dev
+    VirtualDocumentRoot c:/xampp/htdocs/%-1/%-2+/wp #notice wp at the end, that's because Chisel serves WP from a subfolder
+</VirtualHost>
+```
+
+### 4. Restart Apache
+Restart Apache from XAMPP control.
 
 # You're all set up!
 Now when your projects inside `~/Projects` directory will directly map to `*.dev` host, so:
