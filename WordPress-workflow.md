@@ -1,0 +1,70 @@
+This guide is intended for users without experience with setting up Apache development server for PHP apps, like WordPress. 
+
+Throughout this guid I assume that your username is `developer` and you store your projects inside `~/Projects` directory.
+
+# macOS
+Based on awesome tutorial from [Chris Millinson](https://mallinson.ca/osx-web-development/). 
+
+This tutorial assumes you have MySQL and Apache installed (they come by default with macOS). If you use MAMP, use it as you like, but this tutorial aims for built-in Apache & MySQL setup. You can find additional information about where MAMP stores its config files [in this article](http://foundationphp.com/tutorials/vhosts_mamp.php)
+
+Make sure you have Xcode (`xcode-select --install`) and [brew](http://brew.sh/) installed.
+
+### 1. Install and setup `dnsmasq`
+This is for `*.dev` domain wildcarding
+
+```
+brew install dnsmasq
+cd $(brew --prefix); mkdir etc; echo 'address=/.dev/127.0.0.1' > etc/dnsmasq.conf
+sudo cp -v $(brew --prefix dnsmasq)/homebrew.mxcl.dnsmasq.plist /Library/LaunchDaemons
+sudo launchctl load -w /Library/LaunchDaemons/homebrew.mxcl.dnsmasq.plist
+sudo mkdir /etc/resolver
+sudo bash -c 'echo "nameserver 127.0.0.1" > /etc/resolver/dev'
+```
+
+### 2. Edit `/etc/apache2/httpd.conf` 
+Uncomment the line (remove `#`): 
+
+```
+LoadModule vhost_alias_module libexec/apache2/mod_vhost_al1. ias.so
+``` 
+
+### 3. Edit `/etc/apache2/extra/httpd-vhosts.conf`
+Add VirtualHost config
+
+Reminder – I'm assuming your username is `developer` and your store projects inside `~/Projects` directory
+
+```
+<VirtualHost *:80>
+  ServerAlias localhost *.dev
+  VirtualDocumentRoot /Users/developer/Projects/%1/wp # Chisel stores WP inside wp folder in the root of your project
+  UseCanonicalName Off
+  <Directory "/Users/developer/Projects">
+    Options FollowSymLinks
+    AllowOverride All
+    Order allow,deny
+    Allow from all
+    Require all granted
+  </Directory>
+</VirtualHost>
+```
+
+### 4. Restart Apache
+```
+sudo apachectl restart
+```
+
+# Linux
+
+For now let's just follow the article here: http://brunodbo.be/blog/2013/04/26/setting-up-wildcard-apache-virtual-host-wildcard-dns
+
+# Windows
+
+For now let's follow Lubos setup, which is described here: https://github.com/xfiveco/generator-chisel/issues/102#issue-187086267
+
+# You're all set up!
+Now when your projects inside `~/Projects` directory will directly map to `*.dev` host, so:
+
+* `/User/developer/Projects/testproject` will be available under `http://testproject.dev`
+* `/User/developer/Projects/mywork` will be available under `http://mywor.dev`
+
+And so on. Chisel will set up BrowserSync proxy for you under `your-project-name.dev` address. It's advisable that you name your project (during `yo chisel` command) exactly the same as the directory you're in, so there's no need for you to configure anything.
