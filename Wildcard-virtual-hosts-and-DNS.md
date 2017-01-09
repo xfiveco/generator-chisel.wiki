@@ -25,7 +25,7 @@ sudo bash -c 'echo "nameserver 127.0.0.1" > /etc/resolver/dev'
 Uncomment the line (remove `#`): 
 
 ```
-LoadModule vhost_alias_module libexec/apache2/mod_vhost_al1. ias.so
+LoadModule vhost_alias_module libexec/apache2/mod_vhost_alias.so
 ``` 
 
 ### 3. Edit `/etc/apache2/extra/httpd-vhosts.conf`
