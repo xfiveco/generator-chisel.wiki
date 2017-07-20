@@ -21,3 +21,8 @@
 1. In the _Find & Replace_ section set up local project domain (eg. `project-name.dev`, not localhost) to be replaced with the x5view.co URL
 1. Check _Save Migration Profile_
 1. Click _Migrate DB & Save_
+## Development
+If you are the only developer on the project you can use this workflow safely. If there are more developers on the project, you should do updates in WP admin on x5view.co and Pull to your local version.
+
+
+
