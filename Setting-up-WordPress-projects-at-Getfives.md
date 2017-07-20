@@ -1,0 +1,23 @@
+## Create project at Getfives
+1. Create new _Chisel WordPress with Frontend_ project
+1. `git clone` repository
+## Setup Chisel project locally
+1. Run `yo chisel` to setup project locally
+1. Select _WordPress with Front-end_
+1. Choose plugins _WP Sync DB_ and _WP Sync DB Media File Addon_
+1. Commit & push
+## Setup WordPress site at x5view.co
+1. Go to the project site at x5view.co
+1. Install WordPress. Enter the site details (they will be overridden with your local database later).
+1. Login to WordPress admin and activate plugins _WP Sync DB_ and _WP Sync DB Media File Addon_
+1. Go to _Tools / Migrate DB / Settings_
+1. Set _Accept **push** requests allow this database to be overwritten_
+## Set up local WordPress site
+1. Login to WordPress admin of your local project
+1. Go to _Tools / Migrate DB_
+1. Click on **Push** _Replace remote db with this site's db_
+1. Copy connection info from the x5view.co site
+1. Enter Username & Password of the site
+1. In the _Find & Replace_ section set up local project domain (eg. `project-name.dev`, not localhost) to be replaced with the x5view.co URL
+1. Check _Save Migration Profile_
+1. Click _Migrate DB & Save_
