@@ -17,8 +17,6 @@ The following setup assumes that all DB updates are done in WP admin on x5view.c
 
 ## Set up local WordPress site
 1. Login to WordPress admin of your local project
-1. Go to _Tools / Migrate DB / Settings_
-1. Set _Accept **push** requests allow this database to be overwritten_ 
 1. Click on **Pull** _Replace this site's db with remote db_
 1. Copy connection info from the x5view.co site
 1. Enter Username & Password of the site
