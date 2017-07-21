@@ -1,5 +1,4 @@
-# Pull Workflow
-The following setup assumes that all DB updates are done in WP admin on x5view.co and pulled to local database. This allows more developers to work on the same project without overriding their updates.
+# Initial Setup
 
 ## Create project at Getfives
 1. Create new _Chisel WordPress with Frontend_ project
@@ -9,6 +8,10 @@ The following setup assumes that all DB updates are done in WP admin on x5view.c
 1. Select _WordPress with Front-end_
 1. Choose plugins _WP Sync DB_ and _WP Sync DB Media File Addon_
 1. Commit & push
+
+# Pull Workflow
+The following setup assumes that all DB updates are done in WP admin on x5view.co and pulled to local database. This allows more developers to work on the same project without overriding their updates.
+
 ## Setup WordPress site at x5view.co
 1. Go to the project site at x5view.co
 1. Install WordPress. Enter the site details, use _**https**://your-project-url.x5view.co/_ as the site address
@@ -24,6 +27,8 @@ The following setup assumes that all DB updates are done in WP admin on x5view.c
 1. In the _Find & Replace_ section set up the _**https**://your-project-url.x5view.co/_ to be replaced with  _**http**://your-project-url.dev/_ (not localhost:3000)
 1. Check _Save Migration Profile_
 1. Click _Migrate DB & Save_
+
+# Push Workflow
 
 
 
