@@ -1,3 +1,4 @@
+# Pull Workflow
 The following setup assumes that all DB updates are done in WP admin on x5view.co and pulled to local database. This allows more developers to work on the same project without overriding their updates.
 
 ## Create project at Getfives
