@@ -15,7 +15,7 @@ The pull workflow is recommended workflow and it assumes that all DB updates are
 
 ## Setup WordPress site at x5view.co
 1. Go to the project site at x5view.co
-1. Install WordPress. Enter the site details, use _**https**://your-project-url.x5view.co/_ as the site address
+1. Install WordPress. Enter the site details, use _**https**://your-project-url.x5view.co_ as the site address
 1. Login to WordPress admin and activate plugins _WP Sync DB_ and _WP Sync DB Media File Addon_
 1. Go to _Tools / Migrate DB / Settings_
 1. Check _Accept **pull** requests allow this database to be exported and downloaded_
