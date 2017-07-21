@@ -29,7 +29,7 @@ The pull workflow is recommended workflow and it assumes that all DB updates are
 1. Check _Save Migration Profile_
 1. Click _Migrate DB & Save_
 
-Make sure you make all content updates in WordPress admin on x5view.co first (add custom fields, upload plugins, change content etc.) and then pull the database using Migrate DB plugin to your local setup. Make sure you and the other developer are communicating frequently to ensure you are working on separate tasks to not overwrite each other's changes.
+Make sure you make all content updates in WordPress admin on x5view.co first (add custom fields, upload plugins, change content etc.) and then pull the database using Migrate DB plugin to your local setup. Communicate with other developers frequently to ensure you are working on separate tasks to not overwrite each other's changes.
 
 Note: After migration is done, you might be logged of from your local WP admin. This is normal.
 
