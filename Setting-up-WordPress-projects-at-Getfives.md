@@ -1,5 +1,5 @@
 # Initial Setup
-The initial setup is common for the both workflows. Once you are done with it continue with the pull or the push workflow.
+The initial setup is common for the both workflows. Once you are done with it, continue with the pull or the push workflow.
 
 ## Create project at Getfives
 1. Create new _Chisel WordPress with Frontend_ project
