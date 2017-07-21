@@ -29,7 +29,7 @@ The pull workflow is recommended workflow and it assumes that all DB updates are
 1. Check _Save Migration Profile_
 1. Click _Migrate DB & Save_
 
-Note: After migration is done, you are might be logged of from your local WP admin. This is normal.
+Note: After migration is done, you might be logged of from your local WP admin. This is normal.
 
 # Push Workflow Setup
 If you are the only developer on the project you can do DB updates in WP admin in your local version and push to x5view.co database. Ensure that you switch to pull workflow to avoid DB overrides if other developer joins the project.
