@@ -10,15 +10,15 @@ This tutorial assumes you have MySQL and Apache installed (they come by default 
 Make sure you have Xcode (`xcode-select --install`) and [brew](http://brew.sh/) installed.
 
 ### 1. Install and setup `dnsmasq`
-This is for `*.dev` domain wildcarding
+This is for `*.test` domain wildcarding
 
 ```
 brew install dnsmasq
-cd $(brew --prefix); mkdir etc; echo 'address=/.dev/127.0.0.1' > etc/dnsmasq.conf
+cd $(brew --prefix); mkdir etc; echo 'address=/.test/127.0.0.1' > etc/dnsmasq.conf
 sudo cp -v $(brew --prefix dnsmasq)/homebrew.mxcl.dnsmasq.plist /Library/LaunchDaemons
 sudo launchctl load -w /Library/LaunchDaemons/homebrew.mxcl.dnsmasq.plist
 sudo mkdir /etc/resolver
-sudo bash -c 'echo "nameserver 127.0.0.1" > /etc/resolver/dev'
+sudo bash -c 'echo "nameserver 127.0.0.1" > /etc/resolver/test'
 ```
 
 ### 2. Edit `/etc/apache2/httpd.conf` 
@@ -35,7 +35,7 @@ Reminder – I'm assuming your username is `developer` and your store projects i
 
 ```
 <VirtualHost *:80>
-  ServerAlias localhost *.dev
+  ServerAlias localhost *.test
   VirtualDocumentRoot /Users/developer/Projects/%1/wp # Chisel stores WP inside wp folder in the root of your project
   UseCanonicalName Off
   <Directory "/Users/developer/Projects">
@@ -60,16 +60,16 @@ For now let's just follow the article here: http://brunodbo.be/blog/2013/04/26/s
 # Windows
 
 ### 1. Install and setup Acrylic DNS Proxy
-This is for `*.dev` domain wildcarding
+This is for `*.test` domain wildcarding
 
 Download and install [Acrylic DNS Proxy](http://mayakron.altervista.org/wikibase/show.php?id=AcrylicHome), then set it up at your system, eg. [Windows 10](http://mayakron.altervista.org/wikibase/show.php?id=AcrylicWindows10Configuration)
 
-Add `127.0.0.1 *.dev` to **AcrylicHosts.txt** file so it looks like:
+Add `127.0.0.1 *.test` to **AcrylicHosts.txt** file so it looks like:
 
 ```
 127.0.0.1 localhost localhost.localdomain
 ::1 localhost localhost.localdomain
-127.0.0.1 *.dev
+127.0.0.1 *.test
 ```
 
 ### 2. Edit `httpd.conf`
@@ -97,7 +97,7 @@ If you are using [XAMP](https://www.apachefriends.org/) it would be located in `
 </VirtualHost>
 
 <VirtualHost *:80>
-    ServerAlias *.dev
+    ServerAlias *.test
     VirtualDocumentRoot c:/xampp/htdocs/%-1/%-2+/wp #notice wp at the end, that's because Chisel serves WP from a subfolder
 </VirtualHost>
 ```
@@ -106,9 +106,9 @@ If you are using [XAMP](https://www.apachefriends.org/) it would be located in `
 Restart Apache from the XAMPP control.
 
 # You're all set up!
-Now your projects inside `~/Projects` directory (`c:\xampp\htdocs\dev` in Windows) will directly map to `*.dev` host, so:
+Now your projects inside `~/Projects` directory (`c:\xampp\htdocs\test` in Windows) will directly map to `*.test` host, so:
 
-* `/User/developer/Projects/testproject` (`c:\xampp\htdocs\dev\testproject`) will be available under `http://testproject.dev`
-* `/User/developer/Projects/mywork` (`c:\xampp\htdocs\dev\mywork`) will be available under `http://mywor.dev`
+* `/User/developer/Projects/testproject` (`c:\xampp\htdocs\test\testproject`) will be available under `http://testproject.test`
+* `/User/developer/Projects/mywork` (`c:\xampp\htdocs\test\mywork`) will be available under `http://mywork.test`
 
-And so on. Chisel will set up BrowserSync proxy for you under `your-project-name.dev` address. It's advisable that you name your project (during `yo chisel` command) exactly the same as the directory you're in, so there's no need for you to configure anything.
+And so on. Chisel will set up BrowserSync proxy for you under `your-project-name.test` address. It's advisable that you name your project (during `yo chisel` command) exactly the same as the directory you're in, so there's no need for you to configure anything.
