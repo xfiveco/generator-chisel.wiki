@@ -25,7 +25,7 @@ The pull workflow is recommended workflow and it assumes that all DB updates are
 1. Click on **Pull** _Replace this site's db with remote db_
 1. Copy connection info from the x5view.co site
 1. Enter Username & Password of the site
-1. In the _Find & Replace_ section set up the _**https**://your-project-url.x5view.co_ to be replaced with  _**http**://your-project-url.dev_ (not _localhost:3000_)
+1. In the _Find & Replace_ section set up the _**https**://your-project-url.x5view.co_ to be replaced with  _**http**://your-project-url.test_ (not _localhost:3000_)
 1. Check _Save Migration Profile_
 1. Click _Migrate DB & Save_
 
@@ -49,6 +49,6 @@ If you are the only developer on the project you can do DB updates in WP admin i
 1. Click on **Push** _Replace remote db with this site's db_
 1. Copy connection info from the x5view.co site
 1. Enter Username & Password of the site
-1. In the _Find & Replace_ section set up _**http**://your-project-url.dev_ (not _localhost:3000_) to be replaced with the _**https**://your-project-url.x5view.co_
+1. In the _Find & Replace_ section set up _**http**://your-project-url.test_ (not _localhost:3000_) to be replaced with the _**https**://your-project-url.x5view.co_
 1. Check _Save Migration Profile_
 1. Click _Migrate DB & Save_
